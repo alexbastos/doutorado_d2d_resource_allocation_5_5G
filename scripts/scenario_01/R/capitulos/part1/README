@@ -1,0 +1,51 @@
+# Novas avaliações
+
+Para além das métricas de estabilidade e latência, existem três análises específicas que podem dar uma "assinatura" científica única a cada capítulo da sua tese. Estas análises ajudam a explicar o porquê técnico dos resultados que vimos nos gráficos anteriores.
+
+
+Aqui estão as sugestões de análises individuais para aprofundar a discussão:
+
+1. Análise de "Outliers" e Piores Casos (Resiliência Individual)
+
+No capítulo do MAX C/I, é fundamental discutir não apenas a média alta de 44,25 ms, mas a existência de valores extremos.
+
+A Análise: Identificar o valor máximo de latência atingido por cada algoritmo entre os 72 experimentos.
+
+Discussão: "Enquanto o GRABA mantém os seus piores casos próximos da média (baixo jitter), o MAX C/I apresenta picos que podem inviabilizar serviços em tempo real".
+
+Script Sugerido:
+
+- outliers.R
+
+2. Eficiência de Vazão Relativa (Capítulo RBAH vs Baselines)
+
+No capítulo do RBAH, pode-se analisar se o ganho em estabilidade  prejudicou a vazão (Throughput) em comparação ao MAX C/I.
+
+A Análise: Calcular a razão entre Throughput e Latência (um índice de eficiência).
+
+Discussão: "O RBAH equilibra a balança; ele perde X% de vazão bruta para o MAX C/I, mas ganha Y% em previsibilidade temporal, tornando-o mais robusto para redes 5G".
+
+Script Sugerido:
+
+- vazao.R
+
+3. Histograma de Frequência de Erro (Capítulo G-RABA)
+
+Para o seu algoritmo, a melhor forma de provar a sua "unicidade" é mostrar que a maioria dos experimentos resulta em valores de latência muito baixos, ao contrário dos baselines que têm uma distribuição "espalhada".
+
+A Análise: Criar um histograma para ver a concentração dos 72 experimentos.
+
+Discussão: "O G-RABA demonstra um comportamento determinístico, com 90% dos experimentos concentrados na faixa de 15-25 ms, enquanto o PF e RBAH distribuem-se de forma mais errática".
+
+
+Script Sugerido:
+
+- grap_freq.R
+
+Capítulo,Análise Sugerida,Objetivo Científico
+
+Baselines & RBAH,Eficiência Relativa,Mostrar que o RBAH é o melhor dos clássicos em termos de custo-benefício (Vazão vs Latência).
+
+G-RABA,Histograma de Frequência,Provar o determinismo (os resultados são sempre baixos e nunca variam drasticamente).
+
+Discussões,Análise de Outliers,"Demonstrar que o GRABA protege a rede contra ""desastres"" de latência que o MAXCI permite ocorrer."

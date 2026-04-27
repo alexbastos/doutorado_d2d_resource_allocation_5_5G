@@ -1,0 +1,47 @@
+\documentclass[12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+\begin{document}
+
+\chapter{Performance Evaluation in 5G-Advanced Networks}
+
+\section{Introduction and Scientific Hypothesis}
+The transition to 5G-Advanced (5.5G) imposes deterministic constraints on Radio Resource Management (RRM). The primary challenge is to maintain Ultra-Reliable Low-Latency Communication (URLLC) while handling massive connectivity.
+
+\textbf{Hypothesis:} Standard schedulers like \textit{MAXCI} fail in deterministic environments due to their "greedy" nature. We hypothesize that the \textit{GRABA} algorithm, by integrating Head-of-Line (HoL) delay into its weighting function, provides superior Packet Delivery Ratio (PDR) and Jitter stability under high load (200 UEs).
+
+
+
+\section{Mathematical Modeling under 5.5G Constraints}
+The resource allocation problem is modeled as a utility maximization under a latency bound $\tau_{max}$:
+
+\begin{equation}
+    \max \sum_{i=1}^{N} \omega_i(t) \cdot R_i(t) \quad \text{s.t.} \quad d_i(t) \le \tau_{max}
+\end{equation}
+
+Where $R_i(t)$ is the instantaneous rate based on CQI, and $\omega_i(t)$ is the weight. In \textit{GRABA}, $\omega_i(t)$ is dynamically adjusted by the packet delay $d_i(t)$, ensuring that the 5.5G deterministic requirements are met.
+
+\section{Statistical Discussion of Results}
+Based on the analysis of 72 experiments (Scenario 01 - 1 to 200 UEs), the following observations were made:
+
+\subsection{Resource Block (RB) Saturation}
+In unitary scenarios (1 UE), all algorithms utilize the full bandwidth (approx. 50 RBs for 10MHz). However, in high-density scenarios (200 UEs), the \textit{MAXCI} algorithm creates resource starvation for cell-edge users, while \textit{GRABA} maintains a Jain's Fairness Index above 0.8.
+
+
+
+\subsection{Determinism: PDR and Jitter}
+As the payload increases to 4000 Bytes, \textit{MAXCI} exhibits exponential jitter growth. \textit{GRABA} maintains a quasi-linear jitter profile and a PDR $>$ 96\%, satisfying 5.5G Service Level Agreements (SLA).
+
+
+
+\section{Conclusion}
+The experimental evidence confirms that \textit{GRABA} decouples user density from network instability, making it a robust candidate for 5G.5G Industrial IoT applications.
+
+\end{document}

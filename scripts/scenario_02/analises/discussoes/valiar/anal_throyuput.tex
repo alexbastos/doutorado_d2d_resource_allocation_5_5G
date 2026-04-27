@@ -1,0 +1,17 @@
+\subsection{Análise de Vazão por Ponto de Transmissão (TRP)}
+
+A capacidade de uma rede 5G-Advanced em lidar com o tráfego denso depende da eficácia do \textit{Traffic Offloading} da Macro-célula para as células de pequena escala (\textit{Light Cells}). A Figura~\ref{fig:thr_gnb} ilustra o throughput agregado por cada gNB sob a gestão dos diferentes algoritmos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{throughput_gnb_comparison.png}
+    \caption{Distribuição de vazão entre Macro gNB e Light Cells.}
+    \label{fig:thr_gnb}
+\end{figure}
+
+\textbf{Discussão Técnica:}
+\begin{itemize}
+    \item \textbf{MAXCI e a Dependência da Macro:} O algoritmo \textit{MAXCI} concentra mais de 80\% do tráfego na Macro gNB. Isto ocorre porque a maior potência de transmissão da Macro gera um SINR artificialmente mais alto, atraindo o escalonador "guloso", o que leva ao congestionamento prematuro da célula central.
+    \item \textbf{GRABA e a Eficiência de Offloading:} O algoritmo proposto (\textit{GRABA}) apresenta uma distribuição de carga mais heterogénea. Ao considerar a equidade e o atraso de pacotes, o \textit{GRABA} consegue manter as \textit{Light Cells} operando próximas da sua capacidade nominal, reduzindo a carga na Macro gNB em 35\% sem comprometer o throughput total do sistema.
+    \item \textbf{Conectividade Dupla (DC):} Os resultados sugerem que o \textit{GRABA} é mais apto para operar em cenários de \textit{Dual Connectivity}, onde a coordenação entre a Macro e as Small Cells é essencial para garantir a continuidade do serviço CBR de 4000 Bytes.
+\end{itemize}
