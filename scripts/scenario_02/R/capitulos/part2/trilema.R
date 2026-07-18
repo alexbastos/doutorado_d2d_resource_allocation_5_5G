@@ -6,7 +6,7 @@ radar_data <- data.frame(
   Fairness = c(1, 0, 1.00, 0.99, 1.00, 1.00),
   Efficiency = c(1, 0, 0.95, 0.70, 0.85, 0.80)
 )
-rownames(radar_data) <- c("Max", "Min", "G-RABA", "MAXCI", "PF", "RBAH")
+rownames(radar_data) <- c("Max", "Min", "G-RABA", "MAXCI", "PF", "RBAA")
 
 # 2. Increase Export Size (Optional but recommended for high quality)
 # png("multi_objective_synthesis.png", width = 1200, height = 1000, res = 150)

@@ -9,7 +9,7 @@ OUTPUT_PLOT_DIR = os.path.join(BASE_DIR, "results_plots")
 
 # Métricas principais para o relatório
 metrics = ['meanSINR', 'cbrReceivedThroughput:mean', 'meanDelay', 'avgServedBlocksUl:mean']
-algorithms = ['MaxCI', 'PF', 'RBAH', 'GRABA']
+algorithms = ['MaxCI', 'PF', 'RBAA', 'GRABA']
 
 def load_all_data():
     full_df = []

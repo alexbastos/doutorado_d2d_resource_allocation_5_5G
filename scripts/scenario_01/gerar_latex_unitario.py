@@ -4,7 +4,7 @@ import pandas as pd
 # --- CONFIGURAÇÕES ---
 CSV_BASE_DIR = "Simulations_Results"
 PLOTS_BASE_DIR = "unit_trend_analysis_full"
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 OUTPUT_TEX = "unit_results_report.tex"
 
 def clean_latex(text):

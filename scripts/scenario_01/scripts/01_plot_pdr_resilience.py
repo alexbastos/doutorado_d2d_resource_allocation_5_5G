@@ -5,7 +5,7 @@ import os
 
 # CONFIGURATION
 SCENARIO = 'Scenario_1'  # Toggle to 'Scenario_2' for second scenario
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 BASE_DIR = "Simulations_Results"
 NUM_EXPERIMENTS = 72
 PKTS_PER_UE_1H = 360000 

@@ -2,7 +2,7 @@ import os
 import pandas as pd
 import numpy as np
 
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 BASE_DIR = "Simulations_Results"
 SCENARIO = "Scenario_1"
 

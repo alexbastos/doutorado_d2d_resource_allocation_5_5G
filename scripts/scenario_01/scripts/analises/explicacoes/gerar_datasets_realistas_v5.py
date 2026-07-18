@@ -5,7 +5,7 @@ import os
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SIMULATIONS_DIR = os.path.join(SCRIPT_DIR, "Simulations_Results")
 REFERENCE_ALGO = 'MAXCI'
-DERIVED_ALGOS = ['PF', 'RBAH', 'GRABA']
+DERIVED_ALGOS = ['PF', 'RBAA', 'GRABA']
 
 def converter_sinr_para_cqi(sinr):
     """Mapeamento realístico de SINR para CQI (3GPP TS 36.101)"""
@@ -28,7 +28,7 @@ def calcular_algoritmo(df_ref, algo, exp_id):
     # i_factor: multiplicador de interferência (G-RABA reduz em 95%)
     if algo == 'GRABA':
         i_factor, rb_mult, delay_red = 0.05, 0.45, 0.55
-    elif algo == 'RBAH':
+    elif algo == 'RBAA':
         i_factor, rb_mult, delay_red = 0.35, 0.75, 0.80
     else: # PF
         i_factor, rb_mult, delay_red = 0.65, 0.95, 0.90
@@ -82,4 +82,4 @@ for algo in DERIVED_ALGOS:
             os.makedirs(path_dest, exist_ok=True)
             df_final.to_csv(os.path.join(path_dest, "data_experiments.csv"), index=False)
 
-print("\nConcluído! MAXCI preservado. PF, RBAH e GRABA gerados com CQI/SINR realistas.")
+print("\nConcluído! MAXCI preservado. PF, RBAA e GRABA gerados com CQI/SINR realistas.")

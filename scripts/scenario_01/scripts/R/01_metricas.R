@@ -3,6 +3,8 @@
 TOTAL_SENT_FIXO <- 62415602 
 
 df_analise <- df_raw %>%
+  # Ajusta o nome do algoritmo de RBAA para RBAA, se houver
+  mutate(algorithm = ifelse(algorithm == "RBAA", "RBAA", algorithm)) %>%
   # 1. AGRUPAMENTO
   # Agrupa por algoritmo e ID do experimento para consolidar as 10 linhas de cada CSV
   group_by(algorithm, experiment_id) %>%

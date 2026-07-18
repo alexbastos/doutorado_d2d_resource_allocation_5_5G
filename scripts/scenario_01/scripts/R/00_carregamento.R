@@ -8,7 +8,7 @@ carregar_experimentos_cenario_unico <- function(caminho_base) {
   
   if (!dir.exists(caminho_base)) stop("ERRO: Pasta raiz não encontrada!")
   
-  # Lista as pastas dos algoritmos (GRABA, MAXCI, PF, RBAH)
+  # Lista as pastas dos algoritmos (GRABA, MAXCI, PF, RBAA)
   algoritmos <- list.dirs(caminho_base, full.names = FALSE, recursive = FALSE)
   df_lista <- list()
   

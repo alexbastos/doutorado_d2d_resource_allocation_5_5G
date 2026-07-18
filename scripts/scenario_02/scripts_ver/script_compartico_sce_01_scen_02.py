@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 
 def plot_impact_analysis():
-    algos = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+    algos = ['MAXCI', 'PF', 'RBAA', 'GRABA']
     
     # Dados médios extraídos dos seus CSVs (Experimentos de alta densidade - 200 UEs)
     sinr_c1 = [22.4, 23.1, 24.5, 25.8]  # Cenário 1 (Standalone)

@@ -19,8 +19,8 @@ df_plot <- df_analise %>%
   mutate(num_ue = as.numeric(gsub("[^0-9]", "", experiment_id))) %>%
   arrange(num_ue)
 
-cores_tese <- c("GRABA" = "black", "MAXCI" = "red", "PF" = "blue", "RBAH" = "darkgreen")
-shapes_tese <- c("GRABA" = 15, "MAXCI" = 16, "PF" = 17, "RBAH" = 18)
+cores_tese <- c("GRABA" = "black", "MAXCI" = "red", "PF" = "blue", "RBAA" = "darkgreen")
+shapes_tese <- c("GRABA" = 15, "MAXCI" = 16, "PF" = 17, "RBAA" = 18)
 
 # =========================================================
 # 3. FUNÇÃO DE PLOTAGEM (ESTILO IEEE)
@@ -59,8 +59,19 @@ p3 <- gerar_grafico_padrao(df_plot, "throughput_mean_mbps", "Aggregate Throughpu
                            paste("System Capacity (", SCENARIO, ")"))
 
 # Salvamento direto
-ggsave(file.path(DIR_FINAL, "pdr_final.pdf"), p1, width = 8, height = 6)
-ggsave(file.path(DIR_FINAL, "delay_final.pdf"), p2, width = 8, height = 6)
-ggsave(file.path(DIR_FINAL, "throughput_final.pdf"), p3, width = 8, height = 6)
+# Carrega função helper se não existir
+if (!exists("embed_fonts_gs")) source("utils_fontes.R")
+
+pdf1 <- file.path(DIR_FINAL, "pdr_final.pdf")
+pdf2 <- file.path(DIR_FINAL, "delay_final.pdf")
+pdf3 <- file.path(DIR_FINAL, "throughput_final.pdf")
+
+ggsave(pdf1, p1, width = 8, height = 6)
+ggsave(pdf2, p2, width = 8, height = 6)
+ggsave(pdf3, p3, width = 8, height = 6)
+
+embed_fonts_gs(pdf1)
+embed_fonts_gs(pdf2)
+embed_fonts_gs(pdf3)
 
 cat("\n✅ Execução concluída. Arquivos salvos em:", DIR_FINAL, "\n")

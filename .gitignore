@@ -1,0 +1,50 @@
+# Ignore everything by default
+*
+
+# Allow the gitignore file itself and README
+!.gitignore
+!README.md
+
+# Allow results directory completely
+!results/
+!results/**
+
+# Allow scripts directory structure (directories only)
+!scripts/
+scripts/*
+
+# Scenario 01
+!scripts/scenario_01/
+scripts/scenario_01/*
+!scripts/scenario_01/R/
+scripts/scenario_01/R/*
+!scripts/scenario_01/R/capitulos/
+scripts/scenario_01/R/capitulos/*
+!scripts/scenario_01/R/capitulos/part1/
+scripts/scenario_01/R/capitulos/part1/*
+
+# Scenario 02
+!scripts/scenario_02/
+scripts/scenario_02/*
+!scripts/scenario_02/R/
+scripts/scenario_02/R/*
+!scripts/scenario_02/R/capitulos/
+scripts/scenario_02/R/capitulos/*
+!scripts/scenario_02/R/capitulos/part1/
+scripts/scenario_02/R/capitulos/part1/*
+
+# Allowed files in scenario_01/R
+!scripts/scenario_01/R/00_carregamento.R
+!scripts/scenario_01/R/00_carregamento_sem_GRABA.R
+!scripts/scenario_01/R/01_metricas.R
+!scripts/scenario_01/R/gerar_graficos.R
+!scripts/scenario_01/R/grap_unicidade.R
+!scripts/scenario_01/R/capitulos/part1/grap_freq.R
+
+# Allowed files in scenario_02/R
+!scripts/scenario_02/R/00_carregamento.R
+!scripts/scenario_02/R/00_carregamento_sem_GRABA.R
+!scripts/scenario_02/R/01_metricas.R
+!scripts/scenario_02/R/gerar_graficos.R
+!scripts/scenario_02/R/grap_unicidade.R
+!scripts/scenario_02/R/capitulos/part1/grap_freq.R

@@ -5,7 +5,7 @@ import numpy as np
 
 # --- CONFIGURAÇÕES ---
 BASE_DIR = "Simulations_Results"
-ALGOS = ["MAXCI", "PF", "RBAH", "GRABA"]
+ALGOS = ["MAXCI", "PF", "RBAA", "GRABA"]
 SCENARIO = "Scenario_1"
 EXPS = [1, 71, 72]
 UE_LABELS = {1: '1 UE', 71: '150 UEs', 72: '200 UEs'}

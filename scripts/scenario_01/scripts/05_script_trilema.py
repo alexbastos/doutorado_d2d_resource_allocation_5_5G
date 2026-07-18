@@ -7,7 +7,7 @@ import numpy as np
 # --- CONFIGURAÇÕES DE AMBIENTE ---
 BASE_DIR = "Simulations_Results"
 OUTPUT_DIR = "img"
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 SCENARIO = "Scenario_1"
 
 # Mapeamento: Cada grupo de 12 experimentos corresponde a uma densidade de UEs
@@ -79,8 +79,8 @@ def generate_plots(df):
     sns.set_style("whitegrid")
     
     # Marcadores compatíveis (Todos "Filled" para evitar o erro do Seaborn)
-    palette = {'MAXCI': 'red', 'PF': 'orange', 'RBAH': 'blue', 'GRABA': 'green'}
-    markers = {'MAXCI': 'X', 'PF': 's', 'RBAH': 'v', 'GRABA': 'o'}
+    palette = {'MAXCI': 'red', 'PF': 'orange', 'RBAA': 'blue', 'GRABA': 'green'}
+    markers = {'MAXCI': 'X', 'PF': 's', 'RBAA': 'v', 'GRABA': 'o'}
 
     metrics = [
         ('PDR', 'Network Reliability (PDR %)', 'trilemma_reliability.png', False),

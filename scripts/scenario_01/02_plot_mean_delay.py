@@ -5,7 +5,7 @@ import os
 
 # CONFIGURATION
 SCENARIO = 'Scenario_2' 
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 BASE_DIR = "Simulations_Results"
 NUM_EXPERIMENTS = 72
 UE_MAP = {group: ues for group, ues in enumerate([1, 10, 30, 50, 100, 200])}

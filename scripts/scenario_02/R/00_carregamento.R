@@ -1,14 +1,25 @@
 library(tidyverse)
 library(janitor)
 
+# === DETECÇÃO AUTOMÁTICA DO CENÁRIO ===
+detectar_cenario <- function() {
+  diretorio_atual <- getwd()
+  if (grepl("scenario_02", diretorio_atual, ignore.case = TRUE)) {
+    return(list(name = "Scenario_2", folder = "scenario_02"))
+  } else {
+    return(list(name = "Scenario_1", folder = "scenario_01"))
+  }
+}
+cenario <- detectar_cenario()
+
 # === CONFIGURAÇÃO DE CAMINHO ===
-CAMINHO_BASE <- "/Users/alex/Documents/doutorado/nar/scripts_gerar_resultados/color/lightCell/Simulations_Results" 
+CAMINHO_BASE <- file.path("/Users/alex/Documents/projetos/doutorado_d2d_resource_allocation_5_5G/results", cenario$folder, "Simulations_Results")
 
 carregar_experimentos_cenario_unico <- function(caminho_base) {
   
   if (!dir.exists(caminho_base)) stop("ERRO: Pasta raiz não encontrada!")
   
-  # Lista as pastas dos algoritmos (GRABA, MAXCI, PF, RBAH)
+  # Lista as pastas dos algoritmos (GRABA, MAXCI, PF, RBAA)
   algoritmos <- list.dirs(caminho_base, full.names = FALSE, recursive = FALSE)
   df_lista <- list()
   
@@ -19,8 +30,7 @@ carregar_experimentos_cenario_unico <- function(caminho_base) {
     arquivos <- list.files(caminho_alg, pattern = "\\.csv$", full.names = TRUE, recursive = TRUE)
     
     # FILTRO DE SEGURANÇA: Mantém apenas arquivos do cenário desejado (evita duplicatas)
-    # Se suas pastas tiverem nomes diferentes, ajuste o padrão "Scenario_2" abaixo
-    arquivos <- arquivos[grepl("Scenario_2", arquivos)]
+    arquivos <- arquivos[grepl(cenario$name, arquivos)]
     
     if (length(arquivos) > 0) {
       message(paste("==> Carregando", length(arquivos), "experimentos para:", alg))
@@ -43,7 +53,8 @@ carregar_experimentos_cenario_unico <- function(caminho_base) {
 }
 
 # Execução do carregamento
-df_raw <- carregar_experimentos_cenario_unico(CAMINHO_BASE)
+df_raw <- carregar_experimentos_cenario_unico(CAMINHO_BASE) %>%
+  mutate(algorithm = ifelse(algorithm == "RBAA", "RBAA", algorithm))
 
 # Validação: Deve mostrar 720 (72 experimentos * 10 linhas cada)
 message("Carga finalizada. Linhas por algoritmo no df_raw:")

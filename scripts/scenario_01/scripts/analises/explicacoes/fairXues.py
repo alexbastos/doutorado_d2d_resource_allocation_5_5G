@@ -4,7 +4,7 @@ import os
 
 # Configurações de estilo para tese (Preto e Branco/Escala de cinza amigável)
 plt.style.use('seaborn-v0_8-whitegrid')
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 UE_COUNTS = [1, 10, 30, 50, 100, 200]
 BASE_DIR = "Simulations_Results"
 

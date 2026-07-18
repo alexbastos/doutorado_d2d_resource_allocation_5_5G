@@ -4,7 +4,7 @@ import seaborn as sns
 import os
 
 BASE_DIR = "Simulations_Results"
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 OUTPUT_DIR = "img"
 SCENARIO = "Scenario_1"
 
@@ -43,7 +43,7 @@ def generate_final_report():
     sns.set_style("whitegrid")
     
     ax = sns.barplot(data=df, x='Condition', y='Usage', hue='Algorithm', 
-                palette={'MAXCI': '#e74c3c', 'PF': '#f39c12', 'RBAH': '#3498db', 'GRABA': '#2ecc71'})
+                palette={'MAXCI': '#e74c3c', 'PF': '#f39c12', 'RBAA': '#3498db', 'GRABA': '#2ecc71'})
     
     plt.axhline(y=50, color='black', linestyle='--', label='Max Capacity (50 RBs)')
     plt.ylabel('Cell Resource Block Occupancy')

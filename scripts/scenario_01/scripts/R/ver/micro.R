@@ -12,4 +12,4 @@ ggplot(df_micro, aes(x = snapshot, y = mean_delay, color = algorithm, group = al
        subtitle = "Análise de estabilidade snapshot-a-snapshot",
        x = "Tempo da Simulação (Snapshots)", y = "Latência Instantânea (ms)") +
   theme_minimal()
-# No texto: Use este gráfico para mostrar que o RBAH é estável.
+# No texto: Use este gráfico para mostrar que o RBAA é estável.

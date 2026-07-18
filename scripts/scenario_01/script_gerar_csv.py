@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import os
 
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 NUM_EXPERIMENTS = 72
 RODADAS_POR_EXP = 10 
 BASE_DIR = "Simulations_Results"

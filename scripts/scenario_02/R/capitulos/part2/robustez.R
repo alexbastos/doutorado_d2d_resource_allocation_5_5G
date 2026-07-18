@@ -10,7 +10,7 @@ library(ggplot2)
 ggplot(df_raw, aes(x = mean_delay, color = algorithm)) +
   stat_ecdf(geom = "step", linewidth = 1.2) + # Atualizado de 'size' para 'linewidth'
   scale_x_continuous(limits = c(0, 150)) + 
-  scale_color_manual(values = c("GRABA" = "black", "MAXCI" = "red", "PF" = "blue", "RBAH" = "darkgreen")) +
+  scale_color_manual(values = c("GRABA" = "black", "MAXCI" = "red", "PF" = "blue", "RBAA" = "darkgreen")) +
   labs(title = "Análise de Confiabilidade: CDF de Latência",
        subtitle = "Cenário 2 - Saturação com 200 UEs",
        x = "Latência (ms)", 
@@ -22,4 +22,9 @@ ggplot(df_raw, aes(x = mean_delay, color = algorithm)) +
 
 # Salvar automaticamente em Downloads como os outros
 DIR_SAIDA <- "/Users/alex/Downloads"
-ggsave(file.path(DIR_SAIDA, "cdf_latencia_robustez.pdf"), width = 8, height = 6)
+# Carrega função helper se não existir
+if (!exists("embed_fonts_gs")) source("utils_fontes.R")
+
+pdf_file <- file.path(DIR_SAIDA, "cdf_latencia_robustez.pdf")
+ggsave(pdf_file, width = 8, height = 6)
+embed_fonts_gs(pdf_file)

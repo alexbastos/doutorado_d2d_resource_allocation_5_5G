@@ -17,7 +17,7 @@ metrics = [
     'meanCqi', 'minCqi', 'maxCqi', 'meanSINR', 'minSINR', 'maxSINR'
 ]
 
-algorithms = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+algorithms = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

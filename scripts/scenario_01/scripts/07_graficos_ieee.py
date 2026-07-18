@@ -6,7 +6,7 @@ import os
 # --- CONFIGURAÇÕES IEEE STYLE ---
 plt.rcParams.update({'font.size': 12, 'font.family': 'serif'})
 BASE_DIR = "Simulations_Results"
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 OUTPUT_DIR = "img"
 SCENARIO = "Scenario_1"
 

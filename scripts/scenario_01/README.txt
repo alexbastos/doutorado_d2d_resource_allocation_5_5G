@@ -30,7 +30,6 @@ Os novos dados gerados por esta simulação incluirão uma coluna adicional (nor
 
 #####
 
-O Gemini disse
 Para avançar com a sua investigação de Doutoramento para o cenário de 5G-Advanced, o foco deve mudar de "apenas alocação" para Gestão de Carga e Mobilidade (Load Balancing & Mobility). Numa HetNet (Heterogeneous Network) com uma Macro gNB e três Light Cells, o seu algoritmo GRABA terá de provar que consegue distribuir os utilizadores de forma inteligente.
 
 Aqui está o script de processamento de resultados focado em Load Balancing (Equilíbrio de Carga), que é a métrica de excelência para redes densificadas:
@@ -121,5 +120,6 @@ Como interpretar para a sua Tese:
 Gráfico de SINR: Mostra que "o mundo ficou pior" no Cenário 2. As barras vermelhas significativamente menores provam que a interferência das 3 Light Cells foi modelada corretamente.
 
 Gráfico de Delay (Escala Log): Este é o seu "Gráfico de Ouro". Enquanto os outros algoritmos disparam (barras sobem drasticamente), as duas barras do G-RABA permanecem quase idênticas e abaixo da linha de 20ms.
+
 
 

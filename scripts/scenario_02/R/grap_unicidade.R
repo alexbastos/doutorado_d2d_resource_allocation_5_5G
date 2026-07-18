@@ -42,8 +42,16 @@ g2 <- ggplot(df_analise, aes(x = algorithm, y = latency_ms, fill = algorithm)) +
 # ==========================================================
 # 3. TEMPORAL BEHAVIOR (Snapshot Deep Dive)
 # ==========================================================
+# Auto-detect scenario if not loaded in global environment
+if (!exists("cenario")) {
+  diretorio_atual <- getwd()
+  cenario_name <- if (grepl("scenario_02", diretorio_atual, ignore.case = TRUE)) "Scenario_2" else "Scenario_1"
+} else {
+  cenario_name <- cenario$name
+}
+
 df_temporal <- df_raw %>%
-  filter(experiment_id == "Scenario_2_Experiment_1") %>%
+  filter(experiment_id == paste0(cenario_name, "_Experiment_1")) %>%
   group_by(algorithm) %>%
   mutate(snapshot = row_number()) 
 
@@ -69,6 +77,27 @@ print(g1)
 print(g2)
 print(g3)
 
-# Opcional: Para salvar com alta qualidade e garantir que a fonte 
-# não fique desproporcional ao tamanho do arquivo:
-# ggsave("img/Rplot05.pdf", g1, width = 10, height = 7, units = "in")
+# ==========================================================
+# SALVAMENTO AUTOMÁTICO (Fontes Embutidas via Ghostscript)
+# ==========================================================
+CAMINHO_DOWNLOADS <- "/Users/alex/Downloads"
+scenario_label <- if (exists("cenario")) cenario$name else "Scenario"
+DIR_SAIDA <- file.path(CAMINHO_DOWNLOADS, paste0("Graficos_Tese_Final_", scenario_label))
+if (!dir.exists(DIR_SAIDA)) dir.create(DIR_SAIDA, recursive = TRUE)
+
+# Carrega função helper se não existir
+if (!exists("embed_fonts_gs")) source("utils_fontes.R")
+
+pdf1 <- file.path(DIR_SAIDA, "stability_signature_latency_density.pdf")
+pdf2 <- file.path(DIR_SAIDA, "inter_experimental_variability_boxplot.pdf")
+pdf3 <- file.path(DIR_SAIDA, "instantaneous_temporal_behavior_line.pdf")
+
+ggsave(pdf1, g1, width = 10, height = 7)
+ggsave(pdf2, g2, width = 10, height = 7)
+ggsave(pdf3, g3, width = 10, height = 7)
+
+embed_fonts_gs(pdf1)
+embed_fonts_gs(pdf2)
+embed_fonts_gs(pdf3)
+
+cat("\n📊 Gráficos do script 'grap_unicidade.R' salvos em:", DIR_SAIDA, "\n")

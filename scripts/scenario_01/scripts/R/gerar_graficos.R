@@ -4,7 +4,7 @@ library(ggplot2)
 TAMANHO_FONTE <- 16
 
 # 1. Resilience Analysis: PDR Boxplot
-ggplot(df_analise, aes(x = algorithm, y = pdr, fill = algorithm)) +
+g1 <- ggplot(df_analise, aes(x = algorithm, y = pdr, fill = algorithm)) +
   geom_boxplot(alpha = 0.7) +
   geom_jitter(width = 0.2, alpha = 0.3) + 
   labs(title = "Resilience Analysis: PDR by Algorithm",
@@ -24,8 +24,10 @@ ggplot(df_analise, aes(x = algorithm, y = pdr, fill = algorithm)) +
     axis.text = element_text(size = TAMANHO_FONTE)
   )
 
+print(g1)
+
 # 2. Average Latency Impact
-ggplot(df_analise, aes(x = algorithm, y = latency_ms, color = algorithm)) +
+g2 <- ggplot(df_analise, aes(x = algorithm, y = latency_ms, color = algorithm)) +
   stat_summary(fun = mean, geom = "point", size = 5) + # Aumentado o ponto para visibilidade
   stat_summary(fun = mean, geom = "errorbar", width = 0.2, linewidth = 1.2) + # Linha mais grossa
   labs(title = "Average Latency Impact",
@@ -40,3 +42,5 @@ ggplot(df_analise, aes(x = algorithm, y = latency_ms, color = algorithm)) +
     axis.title = element_text(face = "bold"),
     axis.text = element_text(size = TAMANHO_FONTE)
   )
+
+print(g2)

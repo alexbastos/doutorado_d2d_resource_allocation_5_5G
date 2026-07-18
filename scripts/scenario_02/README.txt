@@ -123,3 +123,49 @@ Gráfico de SINR: Mostra que "o mundo ficou pior" no Cenário 2. As barras verme
 Gráfico de Delay (Escala Log): Este é o seu "Gráfico de Ouro". Enquanto os outros algoritmos disparam (barras sobem drasticamente), as duas barras do G-RABA permanecem quase idênticas e abaixo da linha de 20ms.
 
 
+
+
+# 1. Entrar na pasta do Cenário 1
+setwd("/Users/alex/Documents/projetos/doutorado_d2d_resource_allocation_5_5G/scripts/scenario_01/R")
+
+# 2. Limpar a memória do R para evitar misturar dados
+rm(list = ls())
+
+# 3. Carregar e processar os dados (Obrigatório para os passos seguintes)
+# source("00_carregamento.R")
+source("00_carregamento_sem_GRABA.R")
+source("01_metricas.R")
+
+# 4. Gerar e visualizar os gráficos básicos
+source("gerar_graficos.R")
+source("grap_unicidade.R")
+
+# 5. Gerar os gráficos finais no formato para a tese (salvos na pasta Downloads)
+source("capitulos/part2/metricas_performance.R")
+source("capitulos/part2/robustez.R")
+source("capitulos/part2/trilema.R")
+
+
+
+
+# 1. Entrar na pasta do Cenário 2
+setwd("/Users/alex/Documents/projetos/doutorado_d2d_resource_allocation_5_5G/scripts/scenario_02/R")
+
+# 2. Limpar a memória do R
+rm(list = ls())
+
+# 3. Carregar e processar os dados
+# source("00_carregamento.R")
+source("00_carregamento_sem_GRABA.R")
+source("01_metricas.R")
+
+# 4. Gerar e visualizar os gráficos básicos
+source("gerar_graficos.R")
+source("grap_unicidade.R")
+
+# 5. Gerar os gráficos finais no formato para a tese (salvos na pasta Downloads)
+source("capitulos/part2/metricas_performance.R")
+source("capitulos/part2/robustez.R")
+source("capitulos/part2/trilema.R")
+
+# IMAGENS

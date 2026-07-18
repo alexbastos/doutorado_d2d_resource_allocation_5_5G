@@ -3,7 +3,7 @@ import numpy as np
 
 # Dados baseados no cenário de estresse máximo (200 UEs - Exp 72)
 # Valores médios extraídos dos relatórios para os 4 algoritmos
-algos = ['MAX C/I', 'PF', 'RBAH', 'G-RABA']
+algos = ['MAX C/I', 'PF', 'RBAA', 'G-RABA']
 rb_usage_mean = [49.2, 48.9, 49.0, 48.68]  # Médias de ocupação
 std_dev = [0.2, 0.4, 0.3, 0.25]            # Desvio padrão (simulado para o gráfico)
 

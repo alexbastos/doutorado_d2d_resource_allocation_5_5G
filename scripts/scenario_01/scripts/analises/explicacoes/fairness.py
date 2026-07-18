@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 
 # --- CONFIGURAÇÕES ---
-ALGORITHMS = ['MAXCI', 'PF', 'RBAH', 'GRABA']
+ALGORITHMS = ['MAXCI', 'PF', 'RBAA', 'GRABA']
 BASE_DIR = "Simulations_Results"
 TOTAL_RBS = 50  # 10MHz bandwidth
 UE_STEPS = [1, 10, 30, 50, 100, 200] # Passos de UEs nos 72 experimentos
