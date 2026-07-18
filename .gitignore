@@ -9,6 +9,13 @@
 !results/
 !results/**
 
+# Allow algorithms directory completely, but ignore subdirectories containing GRABA
+!algorithms/
+!algorithms/**
+algorithms/*GRABA*
+algorithms/*GRABA*/**
+
+
 # Allow scripts directory structure (directories only)
 !scripts/
 scripts/*
@@ -48,3 +55,9 @@ scripts/scenario_02/R/capitulos/part1/*
 !scripts/scenario_02/R/gerar_graficos.R
 !scripts/scenario_02/R/grap_unicidade.R
 !scripts/scenario_02/R/capitulos/part1/grap_freq.R
+
+# Global ignores for OS files and build artifacts
+**/.DS_Store
+**/a.out
+**/nar_greedy
+

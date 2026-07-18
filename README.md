@@ -30,6 +30,17 @@ Only the following R scripts in `scenario_01` and `scenario_02` are tracked and 
 
 ---
 
+### 3. `algorithms/` (Simulation Core and Network Models)
+This folder contains the network models and resource allocation algorithms designed for the OMNeT++ simulation framework. Subdirectories and files related to `GRABA` are excluded from the repository.
+* **`RBAA/`**: Code base and implementation of the Robust Block Allocation Algorithm (RBAA).
+* **`RBAA_omnet/`**: OMNeT++ modules and simulation setups using the standard RBAA.
+* **`RBAA_omnet_customizado/`**: Customized version of the OMNeT++ RBAA implementation.
+* **`GreedyNetwork.ned` & `GreedyResourceManager.ned`**: Network topology and resource manager declarations in NED language.
+* **`omnetpp.ini`**: Simulation configuration file detailing parameters for running the experiments.
+
+---
+
+
 ## 🚀 Running the Analysis in R
 
 To execute the data processing and generate the plots, open your R/RStudio console and execute the following steps (using Scenario 1 as an example):
